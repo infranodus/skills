@@ -11,7 +11,7 @@ LAB_GH=infranodus/skills-lab
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/split-test.XXXXXX")
 cd "$WORK" || exit 1
 
-MAIN_IDS="infranodus llm-wiki ontology-generator project-learnings shifting-perspective cognitive-variability writing-assistant seo-analysis"
+MAIN_IDS="infranodus llm-wiki ontology-generator project-learnings shifting-perspective cognitive-variability writing-assistant seo-analysis release-impact"
 LAB_IDS="actionize critical-perspective embodied-navigation perspective-reversal rhetorical-analyst shopping-assistant vipassana-llm youtube-viral-optimizer"
 MCP_IDS="infranodus llm-wiki project-learnings shifting-perspective seo-analysis"
 
@@ -51,7 +51,7 @@ want_version() {
   local src; src=$(jq -r --arg id "$1" '.plugins[] | select(.name==$id) | .source' "$WORK/main-branch/.claude-plugin/marketplace.json")
   jq -r .version "$WORK/main-branch/$src/.claude-plugin/plugin.json"
 }
-eq "infranodus-all skills" "$(n_skills infranodus-all@infranodus-skills)" 8
+eq "infranodus-all skills" "$(n_skills infranodus-all@infranodus-skills)" 9
 check "infranodus-all brings no MCP server" no_mcp infranodus-all@infranodus-skills
 eq "infranodus-all version" "$(version infranodus-all@infranodus-skills)" "$(want_version infranodus-all)"
 for id in $MAIN_IDS; do eq "$id version" "$(version "$id@infranodus-skills")" "$(want_version "$id")"; done
@@ -89,7 +89,7 @@ git -C "$WORK/main-master" checkout -q "$BRANCH"
 check "marketplace update infranodus-skills" c plugin marketplace update infranodus-skills
 check "plugin update infranodus-all" c plugin update infranodus-all@infranodus-skills
 check "plugin update actionize" c plugin update actionize@infranodus-skills
-eq "after: infranodus-all skills" "$(n_skills infranodus-all@infranodus-skills)" 8
+eq "after: infranodus-all skills" "$(n_skills infranodus-all@infranodus-skills)" 9
 eq "after: infranodus-all version" "$(version infranodus-all@infranodus-skills)" "$(want_version infranodus-all)"
 eq "after: actionize version (now from Lab)" "$(version actionize@infranodus-skills)" "$(lab_version actionize)"
 check "after: actionize manifest points at skills-lab" \
