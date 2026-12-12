@@ -8,7 +8,11 @@ description: >-
   reach, saves a profile, and writes counting scripts for that stack. On later
   runs it lists what went live, compares equal periods before and after each
   release, sorts the changes into what worked, what was neutral and what made
-  things worse, and writes a dated report with re-check dates. Use when the
+  things worse, and writes a dated report with re-check dates. With the
+  InfraNodus MCP server connected it also explains the numbers from what users
+  write, compares what was shipped with what users ask for, keeps its findings
+  in a memory graph across reports, and proposes the next experiments from the
+  gaps. Use when the
   user asks "what did our last releases change", "did X affect conversions,
   retention or churn", "set up release impact tracking", "run the release
   impact report", or wants a regular product-changes readout. Trigger:
@@ -27,6 +31,10 @@ The work has two halves, and they are kept apart on purpose:
 
 Read `references/method.md` before interpreting any number. Every rule in it exists because breaking it produced a
 confident wrong conclusion.
+
+With the InfraNodus MCP server connected there is a third half, for text: why the numbers moved, whether the work
+matches what users ask for, what earlier reports concluded, and what to try next. It is optional and described in
+`references/infranodus.md`; the steps below say where it comes in. Without the server the skill does everything else.
 
 ## Modes
 
@@ -68,6 +76,9 @@ correct it, so they answer "yes, and..." instead of starting from nothing. Skip 
    files in the project? Which cadence: weekly, and 14 days after each release, is the default.
 9. **Access and privacy.** Which credentials may you use, and are they read-only? What may never leave the machine or
    appear in a report (emails, names, free-text comments)?
+10. **InfraNodus (only when its MCP server is connected).** May user text be uploaded to the user's InfraNodus account
+    for the "why" analysis, and from which sources? May the findings be kept there as a memory graph? See "Consent and
+    privacy" in `references/infranodus.md`. A "no" switches that part off and nothing else.
 
 ### 2. Inspect
 
@@ -115,6 +126,9 @@ interface (the billing dashboard, a direct query). Tell the user which numbers y
 ## Report
 
 1. **Collect.** Run the scripts for the period since the last report minus 14 days.
+   *InfraNodus:* recall what earlier reports concluded about the changes and features in this run (section 3 of
+   `references/infranodus.md`), and append the period's new user text and shipped changes to their graphs (sections 1
+   and 2).
 2. **Read what each release was for.** From pull requests, commits, the changelog. Group changes released minutes apart
    into one release. One row per change a user could notice; skip internal work. When no expected outcome is stated,
    infer one, mark it as your inference, and ask the user to correct it.
@@ -122,9 +136,14 @@ interface (the billing dashboard, a direct query). Tell the user which numbers y
    core features, so the number has a scale. Where the data allows, split new accounts from long-time ones.
 4. **Judge** each change, following `references/method.md`: worked, no visible change, made things worse, too early
    (with the re-check date), or cannot be measured (with the tracking that is missing).
+   *InfraNodus:* for each mover and each change that made things worse, compare what users wrote before and after it
+   (section 1). For the period, compare what was shipped with what users ask for (section 2). Check each verdict
+   against the recalled ones: a contradiction is a reversal and goes to the top of the report.
 5. **Write.** Update the changes table (date, change, expected outcome, real outcome) and add a dated report in the
    shape of `references/report-template.md`. Never overwrite an outcome a person wrote; add to it.
-6. **Reply.** Lead with what moved and what did not. Then what is too early and when to look again, and what cannot be
+6. **Remember and look ahead.** *InfraNodus:* once the user has seen the report, save its findings to the memory
+   graph (section 3) and derive at most three experiment proposals from the gaps (section 4) for "What to do next".
+7. **Reply.** Lead with what moved and what did not. Then what is too early and when to look again, and what cannot be
    measured without new tracking. If a result reverses an earlier conclusion, say that first.
 
 ## What this skill does not do

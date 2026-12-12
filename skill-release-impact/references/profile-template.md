@@ -54,6 +54,14 @@ lives, never its value.
 ## Privacy
 - Never in output:
 
+## InfraNodus (optional)
+- MCP server connected: yes / no
+- Project slug for graph names:
+- User text that may be uploaded: (sources) / none
+- Graphs: user voice `<slug>-user-voice` / shipped `<slug>-shipped` / findings `<slug>-impact`
+- Findings may be kept as memory: yes / no
+- Last upload of user text: / of shipped changes:
+
 ## Scripts
 | Script | Path | Last verified against the source |
 |---|---|---|
