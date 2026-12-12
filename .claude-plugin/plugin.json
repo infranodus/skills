@@ -1,7 +1,7 @@
 {
 	"name": "infranodus-all",
 	"version": "1.8.9",
-	"description": "The complete InfraNodus skills collection: all 8 skills in this repo in one install: the infranodus core (knowledge graph + gap finder), llm-wiki, ontology-generator, project-learnings, shifting-perspective, cognitive-variability, writing-assistant and seo-analysis, plus the InfraNodus MCP server. Lab skills (infranodus/skills-lab) are installed separately.",
+	"description": "The complete InfraNodus skills collection: all 9 skills in this repo in one install: the infranodus core (knowledge graph + gap finder), llm-wiki, ontology-generator, project-learnings, shifting-perspective, cognitive-variability, writing-assistant, seo-analysis and release-impact, plus the InfraNodus MCP server. Lab skills (infranodus/skills-lab) are installed separately.",
 	"author": {
 		"name": "InfraNodus",
 		"url": "https://infranodus.com"
@@ -33,6 +33,7 @@
 		"./skill-llm-wiki",
 		"./skill-ontology-creator",
 		"./skill-project-learnings",
+		"./skill-release-impact",
 		"./skill-seo-analysis",
 		"./skill-shifting-perspective",
 		"./skill-writing-assistant"

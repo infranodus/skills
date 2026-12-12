@@ -1,0 +1,30 @@
+{
+	"name": "release-impact",
+	"version": "1.8.9",
+	"description": "Release impact tracking: what each production release did to sign-ups, engagement, purchases and cancellations, from the data you already have. Interviews you about your setup, writes read-only counting scripts, and reports what worked, what was neutral and what made things worse.",
+	"author": {
+		"name": "InfraNodus",
+		"url": "https://infranodus.com"
+	},
+	"license": "Apache-2.0 AND CC-BY-4.0",
+	"keywords": [
+		"infranodus",
+		"release-impact",
+		"product-analytics",
+		"conversion",
+		"churn",
+		"retention",
+		"experiments",
+		"changelog",
+		"saas"
+	],
+	"homepage": "https://github.com/infranodus/skills",
+	"repository": "https://github.com/infranodus/skills",
+	"documentationUrl": "https://github.com/infranodus/skills",
+	"supportUrl": "https://support.noduslabs.com",
+	"privacyPolicyUrl": "https://infranodus.com/about/privacy-policy",
+	"termsOfServiceUrl": "https://infranodus.com/about/terms-conditions",
+	"skills": [
+		"./"
+	]
+}

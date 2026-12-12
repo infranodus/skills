@@ -63,6 +63,10 @@ research -> ANALYZE TOPICS & GAPS -> collect / curate -> refine -> publish
 
 - **Cognitive Variability** (`cognitive-variability`) - A skill that promotes the [cognitive variability](https://infranodus.com/about/cognitive-variability) framework for adaptive thinking to help evolve ideas and avoid getting stuck.
 
+**Measure**
+
+- **Release Impact** (`release-impact`) - Find out what each production release did to sign-ups, engagement, purchases and cancellations, from the data you already have, whatever the providers. On first use it interviews you about your setup (where releases, accounts, usage, billing and analytics live), checks each source, saves a profile in the project and writes read-only counting scripts for your stack. After that it lists what went live, compares equal periods before and after each release, sorts the changes into biggest movers, mostly neutral, made things worse and no verdict yet, and writes a dated report with re-check dates. With the [InfraNodus MCP server](https://infranodus.com/mcp) connected it also explains the numbers from what users write (cancel reasons, support requests, feedback), compares what was shipped with what users ask for, keeps its findings in a memory graph so the next report can catch reversals, and proposes the next experiments from the gaps. Needs an agent that can read your project and run scripts, such as Claude Code.
+
 **Publish**
 
 - **Writing Assistant** (`writing-assistant`) - Grammar correction, style refinement, and pattern detection that can trigger cognitive state analysis.
@@ -83,7 +87,8 @@ Claude Code: run `/plugin marketplace add infranodus/skills` once, then the comm
 | Ontology Generator | `/plugin install ontology-generator@infranodus-skills` | [`ontology-generator.zip`](https://github.com/infranodus/skills/releases/latest/download/ontology-generator.zip) | optional: used when connected |
 | Cognitive Variability | `/plugin install cognitive-variability@infranodus-skills` | [`cognitive-variability.zip`](https://github.com/infranodus/skills/releases/latest/download/cognitive-variability.zip) | optional: used when connected |
 | Writing Assistant | `/plugin install writing-assistant@infranodus-skills` | [`writing-assistant.zip`](https://github.com/infranodus/skills/releases/latest/download/writing-assistant.zip) | optional: used when connected |
-| **All 8 skills** | `/plugin install infranodus-all@infranodus-skills` | not available: upload each zip | required |
+| Release Impact | `/plugin install release-impact@infranodus-skills` | [`release-impact.zip`](https://github.com/infranodus/skills/releases/latest/download/release-impact.zip) | optional: used when connected |
+| **All 9 skills** | `/plugin install infranodus-all@infranodus-skills` | not available: upload each zip | required |
 
 Install either the bundle or single skills, not both (see the note under [Claude Code](#claude-code)).
 
@@ -99,6 +104,7 @@ Everything below is what the skills currently do, per their `SKILL.md` and scrip
 | `llm-wiki` | raw sources, wiki pages, `output/` analyses, curated ontology files in `infranodus/` (kept; append-only) | curated ontology files: the whole file on first upload, then only newly appended lines | `wiki-<project>-<scope>` graphs |
 | `ontology-generator` | the ontology is returned in chat | only if you ask to analyze or save it | only if you ask (`create_knowledge_graph` or `memory_add_relations`) |
 | `project-learnings` | nothing | after you explicitly enable it for a project, the learnings batch you review | `learn-<project>` (append-only); before opt-in a run is a single read |
+| `release-impact` | the profile and the counting scripts in `.claude/release-impact/`; script output (ids, dates and counts only) in a temporary folder; the report where you choose | only with your consent at setup, when the InfraNodus tools are connected: anonymised user text (cancel reasons, support requests, feedback), one statement per shipped change, and the findings of each report | `<project>-user-voice`, `<project>-shipped` and `<project>-impact` graphs (private, appended to on each run) |
 | `shifting-perspective`, `cognitive-variability`, `writing-assistant`, `seo-analysis` | nothing written by the skill | the text, topic or search query you analyze, when the InfraNodus tools are connected (analysis tools only, e.g. `optimize_text_structure`, `generate_content_gaps`, `generate_seo_report`) | nothing; these skills don't call saving tools |
 
 Never mined by the repo/vault scanner: `.git`, `node_modules`, `dist`, `build`, `out`, `vendor`, virtualenvs and tool caches, `target`, `.next`/`.nuxt`, `.obsidian`, `.idea`/`.vscode`, the `infranodus/` folder itself, and likely-secret files (`.env*`, keys, anything named credential/secret/apikey). Lockfiles, minified bundles and licences are left out of the digest reading list. Scanned PDFs without a text layer are skipped (no OCR).
@@ -161,7 +167,7 @@ This repository is a Claude Code plugin marketplace. Inside Claude Code, run:
 /plugin install infranodus@infranodus-skills
 ```
 
-Replace `infranodus` with any other skill name from this repo (e.g. `/plugin install seo-analysis@infranodus-skills`), or install all 8 skills of this repo in one go:
+Replace `infranodus` with any other skill name from this repo (e.g. `/plugin install seo-analysis@infranodus-skills`), or install all 9 skills of this repo in one go:
 
 ```
 /plugin install infranodus-all@infranodus-skills

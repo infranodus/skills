@@ -47,15 +47,21 @@
 			"description": "SEO analysis: keyword research, content gap analysis, search intent, and optimization recommendations using real Google data."
 		},
 		{
+			"name": "release-impact",
+			"source": "./skill-release-impact",
+			"description": "Release impact tracking: what each production release did to sign-ups, engagement, purchases and cancellations, from the data you already have. Interviews you about your setup, writes read-only counting scripts, and reports what worked, what was neutral and what made things worse."
+		},
+		{
 			"name": "infranodus-all",
 			"source": "./",
-			"description": "The complete InfraNodus skills collection: all 8 skills in this repo in one install: the infranodus core (knowledge graph + gap finder), llm-wiki, ontology-generator, project-learnings, shifting-perspective, cognitive-variability, writing-assistant and seo-analysis, plus the InfraNodus MCP server. Lab skills (infranodus/skills-lab) are installed separately.",
+			"description": "The complete InfraNodus skills collection: all 9 skills in this repo in one install: the infranodus core (knowledge graph + gap finder), llm-wiki, ontology-generator, project-learnings, shifting-perspective, cognitive-variability, writing-assistant, seo-analysis and release-impact, plus the InfraNodus MCP server. Lab skills (infranodus/skills-lab) are installed separately.",
 			"skills": [
 				"./infranodus",
 				"./skill-cognitive-variability",
 				"./skill-llm-wiki",
 				"./skill-ontology-creator",
 				"./skill-project-learnings",
+				"./skill-release-impact",
 				"./skill-seo-analysis",
 				"./skill-shifting-perspective",
 				"./skill-writing-assistant"
