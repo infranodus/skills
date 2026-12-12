@@ -3,12 +3,22 @@
 Filled in by `/release-impact` during setup. Edit it when the setup changes. No secrets here: name where a credential
 lives, never its value.
 
+## Access and scope
+- Product measured: (when one deploy ships several)
+- Route per source: (direct read-only connection / API key / admin routes / connector / browser session) and its limits
+- Unattended run possible: yes / no, what needs unlocking
+- Request limits shared with the live product: (provider, pacing used)
+
 ## Product
 - What it is:
 - Plans: (free plan / trial with or without card / paid tiers)
-- First meaningful result: (the action after which a new user has seen the point; how it is recorded)
+- Steps of a new account's first days, in order, each recorded separately (never one composite):
+  | Step | Event or field | First recorded on |
+  |---|---|---|
 - "Came back" means:
 - Watershed dates: (changes to pricing, trial or sign-up that altered who signs up, with exact times)
+- Data read from: (at least one window before the earliest change judged; billing at least six months back)
+- Volume: new subscriptions a week / cancellations a week / releases a week
 
 ## Releases
 - Source of production release times:
@@ -26,13 +36,15 @@ lives, never its value.
 - Provider or tables, and access:
 - "Started paying" field, and whether a failed first charge counts there:
 - Cancelled by choice vs failed payment is told apart by:
+- A cancellation by choice is dated at: the decision / the end of the term
+- Refunds:
 - Link from billing customer to account: (keys, in order) / match rate at setup:
 
 ## Analytics
 - Tools and projects:
 - Share of accounts missed: (measured on which week)
 - Environment or host filter:
-- Experiments and where the arm is stored:
+- Experiments: | Name | Arms | From | To | Identity that carries the arm | Events to count |
 
 ## Other channels
 - API / integrations / plugins and where their use is logged:
@@ -62,9 +74,13 @@ lives, never its value.
 - Findings may be kept as memory: yes / no
 - Last upload of user text: / of shipped changes:
 
-## Scripts
-| Script | Path | Last verified against the source |
-|---|---|---|
+## Definitions
+- Machine-readable copy of the steps, windows, watersheds, exclusions and experiments: `definitions.json` (scripts and
+  queries read this file)
+
+## Scripts and saved queries
+| Piece | Path | How it runs | Last verified against the source (by which other path) |
+|---|---|---|---|
 
 ## Cannot be measured yet
 | What | Tracking it needs |

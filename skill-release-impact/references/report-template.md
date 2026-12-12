@@ -5,8 +5,14 @@
 
 <One or two sentences: what moved, what did not.>
 
+### Experiments
+- **<Test> (<from> to <to>):** <arm A: n, step, outcome> against <arm B: ...>. <Chance or not.>
+
+### Trends across the period
+- **<Finding not tied to one release>:** <new subscriptions against cancellations, established customers, net>.
+
 ### Biggest movers
-- **<Change> (<release date>):** <before -> after, with counts and periods>. <Chance or not>. <What else was in the window>.
+- **<Change> (<release date>):** <the step it touches: before -> after, with counts and periods>. <The next step and the outcome.> <Chance or not>. <What else was in the window>.
 
 ### Mostly neutral
 - **<Change> (<date>):** <what it was, in a clause>. <The numbers>.
@@ -37,6 +43,11 @@ Ideas from the gap analysis (InfraNodus), not findings:
 ```
 
 Rules for filling it in:
+
+- "Experiments" comes first and lists every test of the period, including ones with no winner yet.
+- Every user-visible change of the period appears in exactly one of the four verdict sections. The largest ones
+  (pricing, sign-up, design, onboarding) are named in the opening sentences.
+- A verdict names the step that moved. "Purchases within chance" alone is not a verdict.
 
 - Every finding carries both periods and both counts.
 - "Biggest movers" is for effects unlikely to be chance, or from a real A/B test. Everything else is neutral or has no

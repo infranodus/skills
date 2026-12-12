@@ -15,6 +15,11 @@ record the answer in the profile under "InfraNodus":
 - which text sources may be uploaded (cancel reasons, support requests, feedback, search or prompt inputs);
 - whether findings may be kept as a memory graph.
 
+Count before asking. First find how much usable text there is: remove system markers stored as text ("cancelled",
+"subscription ended"), empty and duplicate items. Text written by agents, bots or staff (tool feedback, admin notes) is
+not user voice: keep it in its own category and say so in the report. Ask for consent with the counts in hand; under
+about 20 usable items per source, say the "why" comparison will not be possible yet.
+
 Before any upload, in memory:
 
 - remove names, emails, phone numbers, addresses, account ids, URLs with ids, and anything that says who wrote it;
@@ -62,6 +67,12 @@ itself, cut at the release time, in windows equal to the ones the scripts used:
 
 For the period as a whole, `generate_topical_clusters` on the latest window gives the themes to name in the report.
 
+**Check the direction.** In a trial run, `difference_between_texts` with two `graphName` items returned the same
+result whichever came first. So: run the comparison both ways and confirm the two results differ. If they do not,
+pass the two sides as `statements` (you have the text locally) instead of graph names and check again. If the results
+still match, do not report a difference: run `generate_topical_clusters` on each side and compare the clusters
+yourself, and say that this is your reading.
+
 **Judge.** A theme that appears right after a release is a lead, not a cause. Report it next to the number it may
 explain, with the count of items behind it. Under about 20 items in a window, say there is too little text to compare
 and list the themes without comparing. A filter that matches nothing is an error from the server: treat it as
@@ -80,6 +91,8 @@ later runs.
   `[{graphName: <p>-shipped, statementFilter: {from, to}}, {graphName: <p>-user-voice, statementFilter: {from, to}}]`.
 - Built, not asked for: the same call with the items swapped.
 - Where they meet: `overlap_between_texts`.
+
+Apply the same direction check as in section 1 before reporting either list.
 
 **Judge.** Put this next to the feature-use numbers. "Built, not asked for" together with low use is the finding worth
 stating; either one alone is weak. Users rarely ask for infrastructure, fixes or pricing changes, so leave those areas
